@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#050812] text-white font-sans;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(0, 240, 255, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(191, 0, 255, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0f1e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #00f0ff44;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .neon-border-blue {
+    box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.3), 0 0 20px rgba(0, 240, 255, 0.1);
+    border-color: rgba(0, 240, 255, 0.4);
+  }
+
+  .neon-border-purple {
+    box-shadow: 0 0 0 1px rgba(191, 0, 255, 0.3), 0 0 20px rgba(191, 0, 255, 0.1);
+    border-color: rgba(191, 0, 255, 0.4);
+  }
+
+  .neon-text-blue {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
+    @apply text-[#00f0ff];
+  }
+
+  .neon-text-purple {
+    text-shadow: 0 0 10px rgba(191, 0, 255, 0.8);
+    @apply text-[#bf00ff];
+  }
+
+  .neon-text-pink {
+    text-shadow: 0 0 10px rgba(255, 0, 170, 0.8);
+    @apply text-[#ff00aa];
+  }
+
+  .btn-simulate {
+    @apply relative overflow-hidden px-8 py-3 rounded-xl font-semibold text-sm tracking-wider uppercase transition-all duration-300;
+    background: linear-gradient(135deg, #00f0ff22, #bf00ff22);
+    border: 1px solid rgba(0, 240, 255, 0.5);
+    color: #00f0ff;
+  }
+
+  .btn-simulate:hover {
+    background: linear-gradient(135deg, #00f0ff44, #bf00ff44);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4), 0 0 40px rgba(0, 240, 255, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .btn-simulate:active {
+    transform: translateY(0);
+  }
+
+  .btn-simulate:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .timeline-connector {
+    background: linear-gradient(180deg, #00f0ff, #bf00ff, #ff00aa);
+    width: 2px;
+    flex-shrink: 0;
+  }
+}
+
+@layer utilities {
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}

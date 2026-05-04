@@ -1,0 +1,17 @@
+{
+  "name": "what-if-engine-server",
+  "version": "1.0.0",
+  "description": "Backend for What If Engine AI Cause & Effect Simulator",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.2",
+    "groq-sdk": "^0.7.0"
+  }
+}
