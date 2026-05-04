@@ -1,7 +1,12 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
 import { generateSimulation } from "./groq.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
@@ -38,6 +43,15 @@ app.post("/simulate", async (req, res) => {
       details: err.message,
     });
   }
+});
+
+// Serve static assets from client/dist in production
+const clientPath = path.join(__dirname, "../client/dist");
+app.use(express.static(clientPath));
+
+// Fallback for SPA (send index.html for unknown routes)
+app.get("*", (req, res) => {
+  res.sendFile(path.join(clientPath, "index.html"));
 });
 
 app.listen(PORT, () => {

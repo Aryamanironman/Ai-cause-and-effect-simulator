@@ -42,58 +42,48 @@ what-if-engine/
 
 ## 🛠 Setup Instructions
 
-### 1. Clone & Install
+### 1. Install Everything
 
+From the root directory:
 ```bash
-# Install server dependencies
-cd server
-npm install
-
-# Install client dependencies
-cd ../client
-npm install
+npm run install-all
 ```
 
 ### 2. Configure Environment
 
+In the `server/` directory, create a `.env` file:
 ```bash
-# In the server/ directory:
-cp .env.example .env
-
-# Edit .env and add your Groq API key:
-# GROQ_API_KEY=your_groq_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
 ```
 
-> Get a free Groq API key at [console.groq.com](https://console.groq.com)
+### 3. Run Locally
 
-### 3. Run the App
-
-Open **two terminals**:
-
-**Terminal 1 — Start the backend:**
+To run both client and server in development mode:
 ```bash
-cd server
 npm run dev
-# Server runs on http://localhost:3001
 ```
 
-**Terminal 2 — Start the frontend:**
-```bash
-cd client
-npm run dev
-# App opens at http://localhost:5173
-```
+## 🚀 Deployment
 
-### 4. Use It!
+The project is structured for easy deployment on platforms like **Render**, **Railway**, or **Vercel**.
 
-Open `http://localhost:5173` and try: *"What if electricity didn't exist?"*
+### GitHub Deployment Steps:
+1. Create a new repository on GitHub.
+2. Push the code:
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   git branch -M main
+   git push -u origin main
+   ```
 
-## 🔑 Environment Variables
-
-| Variable       | Description                        |
-|----------------|------------------------------------|
-| `GROQ_API_KEY` | Your Groq API key (required)       |
-| `PORT`         | Backend port (default: `3001`)     |
+### Recommended Hosting: Render
+1. Connect your GitHub repository to [Render](https://render.com).
+2. Create a **Web Service**.
+3. Use the following settings:
+   - **Environment**: `Node`
+   - **Build Command**: `npm install && cd client && npm install && npm run build && cd ../server && npm install`
+   - **Start Command**: `npm start`
+4. Add your `GROQ_API_KEY` to the **Environment Variables** in Render.
 
 ## 📄 License
 
